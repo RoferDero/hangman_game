@@ -123,7 +123,13 @@ private:
         usedLetters.clear();
         mistakes = 0;
 
-
+        guessedWord.clear();
+        size_t i = 0;
+        while (i < secretWord.size()) {
+            std::string ch = firstUtf8Char(secretWord.substr(i));
+            guessedWord += std::string(ch.size(), '_');
+            i += ch.size();
+        }
     }
 //
      void gameLoop() {
