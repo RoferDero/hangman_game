@@ -170,3 +170,8 @@ private:
             }
         }
     }
+    bool isWordGuessed() const {
+        for (char c : guessedWord)
+            if (c == '_') return false;
+        return true;
+    }
