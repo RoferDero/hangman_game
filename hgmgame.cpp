@@ -113,12 +113,18 @@ private:
     std::string currentHint;
     int maxAttempts;
     int mistakes;
-    std::mt19937 rng
+    std::mt19937 rng;
 //
-//
-//
-//
-//
+    void startNewGame() {
+        std::uniform_int_distribution<size_t> dist(0, words.size() - 1);
+        const WordEntry& entry = words[dist(rng)];
+        secretWord = entry.word;
+        currentHint = entry.hint;
+        usedLetters.clear();
+        mistakes = 0;
+
+
+    }
 //
      void gameLoop() {
         while(true) {
