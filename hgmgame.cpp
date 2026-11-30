@@ -175,3 +175,13 @@ private:
             if (c == '_') return false;
         return true;
     }
+
+    bool isLetterUsed(const std::string& letter) const {
+        size_t pos = 0;
+        while (pos < usedLetters.size()) {
+            std::string ch = firstUtf8Char(usedLetters.substr(pos));
+            if (ch == letter) return true;
+            pos += ch.size();
+        }
+        return false;
+    }    
