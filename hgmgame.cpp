@@ -154,3 +154,19 @@ private:
                 std::cout << "\n>>> Подсказка: " << currentHint << "\n\n";
                 continue;
             }
+
+            std::string letter = firstUtf8Char(input);
+            if (letter.empty()) continue;
+
+            if (isLetterUsed(letter)) {
+                std::cout << "Буква '" << letter << "' уже использована.\n";
+                continue;
+            }
+            usedLetters += letter;
+
+            if (!openLetter(letter)) {
+                ++mistakes;
+                std::cout << "Буквы '" << letter << "' нет в слове.\n";
+            }
+        }
+    }
