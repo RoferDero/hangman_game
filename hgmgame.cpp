@@ -224,3 +224,29 @@ private:
             std::cout << ch << ' ';
             i += ch.size();
         }    
+
+        std::cout << "\n\nИспользованные буквы: ";
+        size_t j = 0;
+        while (j < usedLetters.size()) {
+            std::string ch = firstUtf8Char(usedLetters.substr(j));
+            std::cout << ch << ' ';
+            j += ch.size();
+        }
+
+        std::cout << "\nОшибок: " << mistakes << " из " << maxAttempts << "\n\n";
+    }
+
+    void drawHangman() const {
+        static const std::vector<std::vector<std::string>> stages = {
+            { "  +---+", "  |   |", "      |", "      |", "      |", "      |", "=========" },
+            { "  +---+", "  |   |", "  O   |", "      |", "      |", "      |", "=========" },
+            { "  +---+", "  |   |", "  O   |", "  |   |", "      |", "      |", "=========" },
+            { "  +---+", "  |   |", "  O   |", " /|   |", "      |", "      |", "=========" },
+            { "  +---+", "  |   |", "  O   |", " /|\\  |", "      |", "      |", "=========" },
+            { "  +---+", "  |   |", "  O   |", " /|\\  |", " /    |", "      |", "=========" },
+            { "  +---+", "  |   |", "  O   |", " /|\\  |", " / \\  |", "      |", "=========" }
+        };
+        int idx = std::min(mistakes, static_cast<int>(stages.size()) - 1);
+        for (const auto& line : stages[idx])
+            std::cout << line << "\n";
+    }    
