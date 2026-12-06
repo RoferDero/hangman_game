@@ -259,3 +259,13 @@ private:
         return a == "д" || a == "y" || a == "1";
     }
 };
+
+int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+    HangmanGame game;
+    game.play();
+    return 0;
+}
