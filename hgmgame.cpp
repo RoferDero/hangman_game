@@ -213,3 +213,14 @@ private:
         if (!(std::cin >> input)) return "";
         return toLowerUtf8(input);
     }
+    
+    void drawState() const {
+        drawHangman();
+
+        std::cout << "\nСлово: ";
+        size_t i = 0;
+        while (i < guessedWord.size()) {
+            std::string ch = firstUtf8Char(guessedWord.substr(i));
+            std::cout << ch << ' ';
+            i += ch.size();
+        }    
