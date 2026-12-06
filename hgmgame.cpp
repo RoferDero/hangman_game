@@ -206,3 +206,10 @@ private:
         guessedWord = newGuessedWord;
         return found;
     }
+
+        std::string readInput() {
+        std::cout << "Введите букву (или '?' — подсказка): ";
+        std::string input;
+        if (!(std::cin >> input)) return "";
+        return toLowerUtf8(input);
+    }
