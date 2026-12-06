@@ -250,3 +250,12 @@ private:
         for (const auto& line : stages[idx])
             std::cout << line << "\n";
     }    
+    
+    bool askPlayAgain() {
+        std::cout << "\nСыграть ещё? (д/н): ";
+        std::string answer;
+        if (!(std::cin >> answer)) return false;
+        std::string a = toLowerUtf8(firstUtf8Char(answer));
+        return a == "д" || a == "y" || a == "1";
+    }
+};
