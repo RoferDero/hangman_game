@@ -185,3 +185,24 @@ private:
         }
         return false;
     }    
+    bool openLetter(const std::string& letter) {
+        bool found = false;
+        std::string newGuessedWord;
+        size_t i = 0, gi = 0;
+        while (i < secretWord.size()) {
+            std::string ch = firstUtf8Char(secretWord.substr(i));
+            std::string current = firstUtf8Char(guessedWord.substr(gi));
+
+            if (ch == letter) {
+                newGuessedWord += ch;
+                found = true;
+            }
+            else {
+                newGuessedWord += current;
+            }
+            i += ch.size();
+            gi += current.size();
+        }
+        guessedWord = newGuessedWord;
+        return found;
+    }
